@@ -15,6 +15,8 @@
 | iCloud / Safari | [Safari](#safari-mac) |
 | Chrome / Google hesabı | [Chrome](#chrome-mac-windows-linux) |
 
+Zaten Tampermonkey, Violentmonkey veya Userscripts kullanıyorsanız eklenti yerine [userscript](#userscript) sürümünü de kurabilirsiniz.
+
 Chrome, iCloud'da kayıtlı kartları göremez; iCloud Passwords eklentisi de bunu değiştirmez. Chrome'da kullanmak için kartınızın Chrome'da kayıtlı olması gerekir.
 
 iPhone ve iPad şu an desteklenmiyor.
@@ -43,6 +45,16 @@ Chrome 111 veya üzeri gerekir. Eklenti Chrome Web Mağazası'nda olmadığı i�
 
 Kartınız Chrome'da kayıtlı değilse `chrome://settings/payments` sayfasından ekleyebilirsiniz.
 
+## Userscript
+
+Eklentiyle aynı koddur, bir userscript yöneticisiyle çalışır: Chrome, Edge ve Firefox'ta [Tampermonkey](https://www.tampermonkey.net/) veya [Violentmonkey](https://violentmonkey.github.io/), Safari'de [Userscripts](https://apps.apple.com/app/userscripts/id1463298887).
+
+1. Yöneticiyi kurun. Chrome'da Tampermonkey için eklentinin ayrıntılarında **Kullanıcı komut dosyalarına izin ver** seçeneğini açmanız gerekebilir.
+2. [**GIBKart.user.js**](https://github.com/keremerkan/GIBKart/releases/latest/download/GIBKart.user.js) bağlantısını açın ve yöneticinin gösterdiği sayfada **Yükle**'ye tıklayın.
+3. Ödeme sayfası açıksa yenileyin, kart formuna yeniden gelin ve **Kart Numarası** alanına tıklayın.
+
+Eklentiyi de kurduysanız ikisinden birini kapatın.
+
 ## Çalışmıyorsa
 
 - **Hiçbir şey değişmediyse** ödeme sayfasını tamamen yenileyip kart formuna baştan gelin. Eklenti, yüklenmeden önce açılmış bir formu düzeltemez.
@@ -55,16 +67,17 @@ Kartınız Chrome'da kayıtlı değilse `chrome://settings/payments` sayfasında
 
 ## Güncelleme ve kaldırma
 
-Eklenti kendiliğinden güncellenmez. Yeni sürümler [Releases](https://github.com/keremerkan/GIBKart/releases) sayfasında yayımlanır.
+Eklenti kendiliğinden güncellenmez (userscript, yöneticiniz izin veriyorsa yeni sürümleri kendisi alır). Yeni sürümler [Releases](https://github.com/keremerkan/GIBKart/releases) sayfasında yayımlanır.
 
 - **Safari:** Yeni uygulamayı eskisinin üzerine kopyalayıp bir kez açın. Kaldırmak için uygulamayı silin.
 - **Chrome:** Klasörün içeriğini yenisiyle değiştirip `chrome://extensions` sayfasında eklentinin yenile düğmesine basın. Kaldırmak için aynı sayfada **Kaldır**'a tıklayın.
+- **Userscript:** Güncellemeyi elle yapmak için yükleme bağlantısını yeniden açın. Kaldırmak için yöneticinin panelinden silin.
 
 Güvenliğiniz için yalnızca bu sayfadan indirin.
 
 ## In English
 
-A small, unofficial Safari and Chrome extension that makes the browser's own card autofill work in the payment step of the Turkish Revenue Administration's site. It never stores or sends card data and only runs on `spos.gib.gov.tr`. How it works and how to build it: [DEVELOPMENT.md](DEVELOPMENT.md).
+A small, unofficial Safari and Chrome extension (also available as a userscript) that makes the browser's own card autofill work in the payment step of the Turkish Revenue Administration's site. It never stores or sends card data and only runs on `spos.gib.gov.tr`. How it works and how to build it: [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Lisans
 

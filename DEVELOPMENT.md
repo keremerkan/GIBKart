@@ -20,6 +20,7 @@ Fields are found by id (`FIELDS` in `content.js`), so check those first if the s
 ## Building
 
 - Chrome: load `extension/` unpacked.
+- Userscript: `scripts/userscript.sh` writes `build/GIBKart.user.js` from the same files. It runs at `document-start` in the page (`@grant none`, `@sandbox raw`, `@inject-into page`); in an isolated world `password.js` would patch the wrong prototypes and do nothing.
 - Safari: run `xcodegen`, then build and run the GIBKart scheme in Xcode.
 - Test: open `test/form.html`; it mimics the site's handlers and lists PASS/FAIL. Real autofill has to be tried on the site.
 - Icons: `scripts/icons.sh` renders `scripts/icon.svg`.
@@ -27,5 +28,5 @@ Fields are found by id (`FIELDS` in `content.js`), so check those first if the s
 ## Releasing
 
 1. Set `version` in `extension/manifest.json` and commit.
-2. `scripts/release.sh` builds both zips into `build/release` and notarizes the Safari app (`NOTARY_PROFILE` is the notarytool keychain profile).
-3. Publish them as a GitHub release. The file names must stay the same: the README links to `releases/latest/download/…`.
+2. `scripts/release.sh` builds both zips and the userscript into `build/release` and notarizes the Safari app (`NOTARY_PROFILE` is the notarytool keychain profile).
+3. Publish them as a GitHub release. Installed userscripts update from `releases/latest/download/GIBKart.user.js`. The file names must stay the same: the README links to `releases/latest/download/…`.

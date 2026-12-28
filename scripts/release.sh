@@ -1,7 +1,8 @@
 #!/bin/zsh
 # usage: scripts/release.sh
-# Builds both downloads into build/release: GIBKart-Chrome.zip (the extension folder) and GIBKart-Safari.zip (the host
-# app, Developer ID signed, notarized and stapled). The version is the one in extension/manifest.json.
+# Builds the downloads into build/release: GIBKart-Chrome.zip (the extension folder), GIBKart.user.js (the userscript)
+# and GIBKart-Safari.zip (the host app, Developer ID signed, notarized and stapled). The version is the one in
+# extension/manifest.json.
 set -euo pipefail
 
 ROOT=${0:a:h:h}
@@ -17,6 +18,9 @@ rm -rf $WORK && mkdir -p $WORK/GIBKart-Chrome
 echo "› Chrome"
 cp extension/* $WORK/GIBKart-Chrome/
 (cd $WORK && zip -qrX GIBKart-Chrome.zip GIBKart-Chrome)
+
+echo "› Userscript"
+scripts/userscript.sh $WORK/GIBKart.user.js
 
 echo "› Archiving the Safari app"
 xcodegen --quiet
@@ -34,4 +38,4 @@ xcrun stapler staple $APP
 spctl --assess --type execute --verbose $APP
 ditto -c -k --keepParent $APP $WORK/GIBKart-Safari.zip
 
-echo "Done: $WORK/GIBKart-Chrome.zip and $WORK/GIBKart-Safari.zip"
+echo "Done: $WORK/GIBKart-Chrome.zip, $WORK/GIBKart.user.js and $WORK/GIBKart-Safari.zip"
